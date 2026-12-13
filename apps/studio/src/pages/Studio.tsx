@@ -14,7 +14,7 @@ import type { Deliverable } from '@fold/core';
 import { useApp } from '../context/AppContext';
 import { Modal, SectionTitle, Spinner } from '../components/ui';
 import { api, previewUrl, rawUrl } from '../lib/api';
-import { cx, formatDate, timeAgo, truncate } from '../lib/format';
+import { cx, formatDate, pluralize, timeAgo, truncate } from '../lib/format';
 
 const DECK_BRIEFS = [
   'A general brand deck for a prospective client: the idea, the offer, the proof, the next step.',
@@ -168,8 +168,8 @@ export function StudioPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <span className="chip">{deliverables.filter((item) => item.type === 'deck').length} decks</span>
-          <span className="chip">{deliverables.filter((item) => item.type === 'proposal').length} proposals</span>
+          <span className="chip">{pluralize(deliverables.filter((item) => item.type === 'deck').length, 'deck')}</span>
+          <span className="chip">{pluralize(deliverables.filter((item) => item.type === 'proposal').length, 'proposal')}</span>
           <span className="chip">{brand?.meta.completeness ?? 0}% kit</span>
         </div>
       </div>
@@ -190,7 +190,7 @@ export function StudioPage() {
                   onClick={() => setType(option)}
                   className={cx(
                     'flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-colors',
-                    type === option ? 'bg-espresso text-bone' : 'text-espresso/55 hover:text-espresso',
+                    type === option ? 'bg-espresso text-bone' : 'text-espresso/65 hover:text-espresso',
                   )}
                 >
                   {option === 'deck' ? <Presentation className="h-3.5 w-3.5" /> : <FileText className="h-3.5 w-3.5" />}
@@ -223,7 +223,7 @@ export function StudioPage() {
                     key={suggestion}
                     type="button"
                     onClick={() => setBrief(suggestion)}
-                    className="rounded-full border border-espresso/12 bg-bone px-2 py-1 text-left text-[9.5px] leading-tight text-espresso/55 transition-colors hover:border-espresso/40 hover:text-espresso"
+                    className="rounded-full border border-espresso/12 bg-bone px-2 py-1 text-left text-[9.5px] leading-tight text-espresso/65 transition-colors hover:border-espresso/40 hover:text-espresso"
                   >
                     {truncate(suggestion, 62)}
                   </button>
@@ -262,7 +262,7 @@ export function StudioPage() {
                   `${brand?.offerings.length ?? 0} offers`,
                   `${brand?.proof.length ?? 0} proof points`,
                   `${brand?.voice.tone.length ?? 0} tone notes`,
-                  `${brand?.sources.length ?? 0} sources`,
+                  pluralize(brand?.sources.length ?? 0, 'source'),
                 ].map((item) => (
                   <span key={item} className="flex items-center gap-1.5 text-[10.5px] text-espresso/60">
                     <Check className="h-3 w-3 text-teal" /> {item}
@@ -427,7 +427,7 @@ export function StudioPage() {
                       href={rawUrl(slug, item.markdownPath)}
                       target="_blank"
                       rel="noreferrer"
-                      className="grid h-6 w-6 place-items-center rounded-full text-espresso/40 hover:text-espresso"
+                      className="grid h-6 w-6 place-items-center rounded-full text-espresso/65 hover:text-espresso"
                       title="Open the outline"
                     >
                       <FileText className="h-3 w-3" />

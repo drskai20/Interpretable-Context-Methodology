@@ -9,10 +9,10 @@
     --cream: #fbf7ef;
     --espresso: #2a1a12;
     --ink: #14110f;
-    --rust: #b5562a;
+    --rust: #a94e24;
     --marigold: #fa8f21;
     --teal: #17666b;
-    --muted: #7a6a5c;
+    --muted: #6f6053;
     --line: #d9cdbb;
   }
 
@@ -113,7 +113,7 @@
   }
 
   .nav-link {
-    @apply relative font-mono text-[9.5px] uppercase tracking-[0.12em] text-espresso/55 transition-colors hover:text-espresso;
+    @apply relative font-mono text-[9.5px] uppercase tracking-[0.12em] text-espresso/65 transition-colors hover:text-espresso;
   }
 
   .nav-link::after {
@@ -196,7 +196,7 @@
   }
 
   .marquee-track i {
-    @apply text-[15px] not-italic text-espresso/55;
+    @apply text-[15px] not-italic text-espresso/65;
   }
 
   @keyframes ticker {
@@ -258,7 +258,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-espresso/15 bg-bone px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-espresso/55;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-espresso/15 bg-bone px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-espresso/65;
   }
 
   .link-underline {
@@ -310,7 +310,7 @@
   }
 
   .demo-chip {
-    @apply rounded-full border border-espresso/15 px-2 py-1 font-mono text-[7.5px] uppercase tracking-[0.06em] text-espresso/45 transition-colors hover:border-espresso/40 hover:text-espresso;
+    @apply rounded-full border border-espresso/15 px-2 py-1 font-mono text-[7.5px] uppercase tracking-[0.06em] text-espresso/60 transition-colors hover:border-espresso/40 hover:text-espresso;
   }
 
   .demo-chip.is-active {
@@ -322,7 +322,7 @@
   }
 
   .demo-steps li {
-    @apply grid grid-cols-[10px_1fr_auto] items-center gap-2 text-[10px] text-espresso/40 transition-colors;
+    @apply grid grid-cols-[10px_1fr_auto] items-center gap-2 text-[10px] text-espresso/55 transition-colors;
   }
 
   .step-mark {
@@ -330,7 +330,7 @@
   }
 
   .step-state {
-    @apply font-mono text-[6.5px] uppercase tracking-[0.08em] text-espresso/25;
+    @apply font-mono text-[6.5px] uppercase tracking-[0.08em] text-espresso/50;
   }
 
   .demo-steps li.is-active {
@@ -392,7 +392,7 @@
   }
 
   .result-chip {
-    @apply rounded border border-bone/15 px-1.5 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.06em] text-bone/45;
+    @apply rounded border border-bone/15 px-1.5 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.06em] text-bone/65;
   }
 
   /* Thesis */
@@ -409,7 +409,7 @@
   }
 
   .thesis-body {
-    @apply mt-1.5 max-w-[520px] text-[12.5px] leading-[1.7] text-espresso/60;
+    @apply mt-1.5 max-w-[520px] text-[12.5px] leading-[1.7] text-espresso/70;
   }
 
   .pull-card {
@@ -435,7 +435,7 @@
   }
 
   .product-foot {
-    @apply mt-auto flex items-center justify-between border-t border-espresso/10 pt-3 font-mono text-[8px] uppercase tracking-[0.1em] text-espresso/45 transition-colors;
+    @apply mt-auto flex items-center justify-between border-t border-espresso/10 pt-3 font-mono text-[8px] uppercase tracking-[0.1em] text-espresso/70 transition-colors;
   }
 
   .product-card:hover .product-foot {
@@ -460,11 +460,11 @@
   }
 
   .mock-search {
-    @apply flex items-center gap-2 rounded-lg border border-espresso/12 bg-cream px-2.5 py-2 font-mono text-[7.5px] text-espresso/35;
+    @apply flex items-center gap-2 rounded-lg border border-espresso/12 bg-cream px-2.5 py-2 font-mono text-[7.5px] text-espresso/70;
   }
 
   .mock-search kbd {
-    @apply ml-auto rounded border border-espresso/15 bg-bone px-1 py-0.5 text-[6px] font-sans text-espresso/35;
+    @apply ml-auto rounded border border-espresso/15 bg-bone px-1 py-0.5 text-[6px] font-sans text-espresso/70;
   }
 
   .mock-source {
@@ -484,7 +484,7 @@
   }
 
   .source-arrow {
-    @apply text-[9px] text-espresso/25;
+    @apply text-[9px] text-espresso/50;
   }
 
   .mock-studio {
@@ -496,7 +496,7 @@
   }
 
   .mock-file {
-    @apply rounded border border-espresso/15 bg-cream px-1.5 py-0.5 font-mono text-[6px] uppercase tracking-[0.08em] text-espresso/50;
+    @apply rounded border border-espresso/15 bg-cream px-1.5 py-0.5 font-mono text-[6px] uppercase tracking-[0.08em] text-espresso/65;
   }
 
   /* Interview */
@@ -564,11 +564,11 @@
   }
 
   .cite-link small {
-    @apply mt-0.5 block font-mono text-[7px] uppercase tracking-[0.06em] text-bone/35;
+    @apply mt-0.5 block font-mono text-[7px] uppercase tracking-[0.06em] text-bone/55;
   }
 
   .cite-link > span:last-child {
-    @apply text-bone/30;
+    @apply text-bone/55;
   }
 
   .folder-tree {
@@ -576,7 +576,7 @@
   }
 
   .tree-bar {
-    @apply flex flex-wrap items-center gap-2 border-b border-bone/10 px-4 py-2.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-bone/35;
+    @apply flex flex-wrap items-center gap-2 border-b border-bone/10 px-4 py-2.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-bone/55;
   }
 
   .tree-bar > span:nth-child(2) {
@@ -604,7 +604,7 @@
   }
 
   .tree-note {
-    @apply text-[8px] text-bone/30 sm:text-[8.5px];
+    @apply text-[8px] text-bone/55 sm:text-[8.5px];
   }
 
   .tree-hot {
@@ -616,7 +616,7 @@
   }
 
   .tree-foot {
-    @apply flex flex-wrap items-center gap-2 border-t border-bone/10 px-4 py-2.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-bone/30;
+    @apply flex flex-wrap items-center gap-2 border-t border-bone/10 px-4 py-2.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-bone/55;
   }
 
   .layer-chip {
@@ -628,7 +628,7 @@
   }
 
   .method-note {
-    @apply rounded-xl border border-bone/12 bg-bone/[0.03] p-3.5 text-[10.5px] leading-relaxed text-bone/45;
+    @apply rounded-xl border border-bone/12 bg-bone/[0.03] p-3.5 text-[10.5px] leading-relaxed text-bone/65;
   }
 
   .method-note-title {
@@ -684,7 +684,7 @@
   }
 
   .slide-top {
-    @apply flex items-center justify-between border-b border-espresso/15 pb-2 font-mono text-[7px] uppercase tracking-[0.16em] text-espresso/40;
+    @apply flex items-center justify-between border-b border-espresso/15 pb-2 font-mono text-[7px] uppercase tracking-[0.16em] text-espresso/65;
   }
 
   .slide-main {
@@ -704,11 +704,11 @@
   }
 
   .slide-sub {
-    @apply mt-3 text-[11px] leading-relaxed text-espresso/55;
+    @apply mt-3 text-[11px] leading-relaxed text-espresso/65;
   }
 
   .slide-body {
-    @apply text-[10.5px] leading-relaxed text-espresso/60;
+    @apply text-[10.5px] leading-relaxed text-espresso/70;
   }
 
   .slide-stat {
@@ -720,11 +720,11 @@
   }
 
   .slide-stat span {
-    @apply mt-1 block font-mono text-[6.5px] uppercase tracking-[0.1em] text-espresso/45;
+    @apply mt-1 block font-mono text-[6.5px] uppercase tracking-[0.1em] text-espresso/60;
   }
 
   .slide-foot {
-    @apply flex items-center justify-between border-t border-espresso/15 pt-2 font-mono text-[6.5px] uppercase tracking-[0.14em] text-espresso/35;
+    @apply flex items-center justify-between border-t border-espresso/15 pt-2 font-mono text-[6.5px] uppercase tracking-[0.14em] text-espresso/65;
   }
 
   .slide-swatches {
@@ -765,7 +765,7 @@
   }
 
   .agent-feature small {
-    @apply mt-1 block text-[10.5px] leading-relaxed text-espresso/55;
+    @apply mt-1 block text-[10.5px] leading-relaxed text-espresso/65;
   }
 
   .os-window {
@@ -808,11 +808,11 @@
   }
 
   .os-step {
-    @apply flex items-center gap-1.5 font-mono text-[6.5px] text-espresso/45;
+    @apply flex items-center gap-1.5 font-mono text-[6.5px] text-espresso/60;
   }
 
   .os-step span:last-child {
-    @apply ml-auto text-espresso/25;
+    @apply ml-auto text-espresso/50;
   }
 
   .os-check {
@@ -916,7 +916,7 @@
   }
 
   .faq-list details p {
-    @apply max-w-[660px] pb-5 pr-8 text-[12.5px] leading-[1.75] text-espresso/60;
+    @apply max-w-[660px] pb-5 pr-8 text-[12.5px] leading-[1.75] text-espresso/70;
   }
 
   /* Final CTA */
@@ -948,15 +948,15 @@
   }
 
   .footer a:not(.logo-lockup) {
-    @apply block py-1 text-[12px] text-bone/45 transition-colors hover:text-bone;
+    @apply block py-1 text-[12px] text-bone/65 transition-colors hover:text-bone;
   }
 
   .footer-head {
-    @apply mb-2 font-mono text-[8px] uppercase tracking-[0.16em] text-bone/30;
+    @apply mb-2 font-mono text-[8px] uppercase tracking-[0.16em] text-bone/55;
   }
 
   .wordmark {
-    @apply select-none whitespace-nowrap text-center font-display leading-[0.7] tracking-[-0.05em] text-bone/[0.055];
+    @apply select-none whitespace-nowrap text-center font-display leading-[0.7] tracking-[-0.05em] text-bone/[0.35];
     font-size: clamp(120px, 26vw, 390px);
     margin-bottom: -0.06em;
   }

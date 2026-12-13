@@ -9,10 +9,10 @@ export default {
         cream: '#FBF7EF',
         espresso: '#2A1A12',
         ink: '#14110F',
-        rust: '#B5562A',
+        rust: '#A94E24',
         marigold: '#FA8F21',
         teal: '#17666B',
-        muted: '#7A6A5C',
+        muted: '#6F6053',
         line: '#D9CDBB',
       },
       fontFamily: {

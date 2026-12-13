@@ -17,7 +17,7 @@ import { useApp } from '../context/AppContext';
 import { InterviewWizard } from '../components/InterviewWizard';
 import { CompletenessRing, CopyButton, EmptyState, Modal, SectionTitle, Spinner } from '../components/ui';
 import { exportUrl } from '../lib/api';
-import { cx, host, percent } from '../lib/format';
+import { cx, host, percent, pluralize } from '../lib/format';
 
 function KitEditor({
   open,
@@ -217,12 +217,12 @@ export function BrandPage() {
           </div>
         </div>
 
-        <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-bone/12 px-6 py-3 font-mono text-[8.5px] uppercase tracking-[0.12em] text-bone/35 sm:px-8">
+        <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-bone/12 px-6 py-3 font-mono text-[8.5px] uppercase tracking-[0.12em] text-bone/60 sm:px-8">
           <span>{colors.length} colors</span>
           <span>{fonts.length} typefaces</span>
           <span>{brand.offerings.length} offers</span>
           <span>{brand.proof.length} proof points</span>
-          <span>{brand.sources.length} sources</span>
+          <span>{pluralize(brand.sources.length, 'source')}</span>
           <span className="ml-auto normal-case tracking-normal text-bone/25">{workspace?.description}</span>
         </div>
       </section>
@@ -268,7 +268,7 @@ export function BrandPage() {
           <a
             key={id}
             href={`#${id}`}
-            className="shrink-0 rounded-full border border-espresso/15 bg-bone px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-espresso/55 transition-colors hover:border-espresso/40 hover:text-espresso"
+            className="shrink-0 rounded-full border border-espresso/15 bg-bone px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-espresso/65 transition-colors hover:border-espresso/40 hover:text-espresso"
           >
             {label}
           </a>

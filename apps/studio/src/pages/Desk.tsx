@@ -19,7 +19,7 @@ import { DeskStage } from '../components/DeskStage';
 import { RunTimeline } from '../components/RunTimeline';
 import { CompletenessRing, SectionTitle } from '../components/ui';
 import { previewUrl, rawUrl } from '../lib/api';
-import { cx, formatDate, host, percent, timeAgo, truncate } from '../lib/format';
+import { cx, formatDate, host, percent, pluralize, timeAgo, truncate } from '../lib/format';
 
 const QUICK_JOBS = [
   'Scrape https://www.blaze.ai and build the brand kit',
@@ -181,7 +181,7 @@ export function DeskPage() {
               }}
               rows={3}
               placeholder="e.g. Scrape https://www.blaze.ai, build the brand kit, then make a 10-slide deck."
-              className="w-full resize-none border-0 bg-transparent px-4 py-4 text-[15.5px] leading-relaxed text-espresso placeholder:text-espresso/30 focus:outline-none"
+              className="w-full resize-none border-0 bg-transparent px-4 py-4 text-[15.5px] leading-relaxed text-espresso placeholder:text-espresso/60 focus:outline-none"
             />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-espresso/10 px-4 py-3">
               <p className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
@@ -235,10 +235,10 @@ export function DeskPage() {
               <FolderTree className="h-3 w-3 text-rust" /> {stages.length} stages
             </span>
             <span className="flex items-center gap-1.5">
-              <LibraryBig className="h-3 w-3 text-teal" /> {sources.length} sources
+              <LibraryBig className="h-3 w-3 text-teal" /> {pluralize(sources.length, 'source')}
             </span>
             <span className="flex items-center gap-1.5">
-              <Presentation className="h-3 w-3 text-rust" /> {deliverables.length} deliverables
+              <Presentation className="h-3 w-3 text-rust" /> {pluralize(deliverables.length, 'deliverable')}
             </span>
           </div>
         </div>
@@ -318,7 +318,7 @@ export function DeskPage() {
             <>
               <div className="mt-3 overflow-hidden rounded-xl border border-espresso/20 bg-bone">
                 <div className="flex h-24 flex-col justify-between p-3">
-                  <div className="flex items-center justify-between font-mono text-[7px] uppercase tracking-[0.1em] text-espresso/40">
+                  <div className="flex items-center justify-between font-mono text-[7px] uppercase tracking-[0.1em] text-espresso/65">
                     <span>{brand?.name}</span>
                     <span>{latest.slides ? `${latest.slides} slides` : 'proposal'}</span>
                   </div>

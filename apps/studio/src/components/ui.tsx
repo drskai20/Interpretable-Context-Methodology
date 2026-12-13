@@ -364,7 +364,7 @@ export function Toasts() {
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
-              className="-mr-1 mt-0.5 text-espresso/40 hover:text-espresso"
+              className="-mr-1 mt-0.5 text-espresso/65 hover:text-espresso"
               aria-label="Dismiss"
             >
               <X className="h-3.5 w-3.5" />

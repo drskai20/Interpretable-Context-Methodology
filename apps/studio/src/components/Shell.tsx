@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { exportUrl } from '../lib/api';
-import { cx, percent, timeAgo } from '../lib/format';
+import { cx, percent, pluralize, timeAgo } from '../lib/format';
 import { Logo, LogoMark } from './Logo';
 import { CompletenessRing, Modal, Spinner, Toasts } from './ui';
 
@@ -79,7 +79,7 @@ function MiniRunDock() {
           {active?.title ?? 'Reading the workspace'}
         </span>
       </span>
-      <ArrowUpRight className="h-3.5 w-3.5 text-espresso/40" />
+      <ArrowUpRight className="h-3.5 w-3.5 text-espresso/65" />
     </button>
   );
 }
@@ -125,7 +125,7 @@ function WorkspaceMenu({
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[12.5px] font-medium">{workspace.name}</span>
                 <span className="block font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted">
-                  {workspace.completeness}% · {workspace.sources} sources
+                  {workspace.completeness}% · {pluralize(workspace.sources, 'source')}
                 </span>
               </span>
               {workspace.slug === slug && <span className="h-1.5 w-1.5 rounded-full bg-teal" />}
@@ -488,7 +488,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[13px] font-medium">{workspace?.name ?? 'Workspace'}</span>
                 <span className="block font-mono text-[8.5px] uppercase tracking-[0.12em] text-bone/45">
-                  {workspace?.kind ?? 'brand'} · {workspace?.sources ?? 0} sources
+                  {workspace?.kind ?? 'brand'} · {pluralize(workspace?.sources ?? 0, 'source')}
                 </span>
               </span>
               <ChevronDown className={cx('h-3.5 w-3.5 text-bone/40 transition-transform', workspaceMenu && 'rotate-180')} />
@@ -551,7 +551,7 @@ export function Shell({ children }: { children: ReactNode }) {
               >
                 <Download className="h-3 w-3" /> Export kit
               </a>
-              <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-bone/35">
+              <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-bone/60">
                 <span className={cx('h-1.5 w-1.5 rounded-full', health ? 'bg-[#74A98A]' : 'bg-rust')} />
                 {health?.model.configured ? 'model' : 'local'}
               </span>
@@ -607,7 +607,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => navigate('/brand?interview=1')}
                   className="relative grid h-9 w-9 place-items-center rounded-full border-[1.5px] border-espresso bg-cream text-espresso shadow-offset-sm"
-                  aria-label="Open brand interview"
+                  aria-label={`Open brand interview — ${percent(completeness)}% complete`}
                 >
                   <CompletenessRing value={completeness} size={34} stroke={3} showLabel={false} />
                   <span className="absolute inset-0 grid place-items-center font-mono text-[7.5px] font-medium">
@@ -673,7 +673,7 @@ export function Shell({ children }: { children: ReactNode }) {
               className={({ isActive }) =>
                 cx(
                   'flex flex-col items-center gap-1 px-1 py-2.5 font-mono text-[8px] uppercase tracking-[0.06em] transition-colors',
-                  isActive ? 'text-rust' : 'text-espresso/45',
+                  isActive ? 'text-rust' : 'text-espresso/65',
                 )
               }
             >

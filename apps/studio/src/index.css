@@ -236,7 +236,7 @@
   }
 
   .kbd {
-    @apply rounded-[5px] border border-espresso/25 bg-bone px-1.5 py-0.5 font-mono text-[10px] text-espresso/60;
+    @apply rounded-[5px] border border-espresso/25 bg-bone px-1.5 py-0.5 font-mono text-[10px] text-espresso/70;
   }
 
   .scroll-thin {

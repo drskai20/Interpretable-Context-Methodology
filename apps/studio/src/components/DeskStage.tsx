@@ -64,14 +64,14 @@ export function DeskStage({
               'mx-auto flex h-6 w-[62%] items-center gap-1.5 rounded-md border px-2 font-mono text-[8px] tracking-wide transition-all',
               zone === 'address'
                 ? 'border-marigold bg-espresso text-bone shadow-[0_0_0_3px_rgba(250,143,33,0.25)]'
-                : 'border-bone/15 bg-bone/10 text-bone/50',
+                : 'border-bone/15 bg-bone/10 text-bone/65',
             )}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-teal" />
             <span className="truncate">{host(address) || address}</span>
             {isRunning && zone === 'address' && <span className="ml-auto h-1 w-1 animate-pulse rounded-full bg-marigold" />}
           </div>
-          <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-bone/35">
+          <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-bone/60">
             {workspace?.slug ?? slug}
           </span>
         </div>
@@ -88,23 +88,23 @@ export function DeskStage({
             >
               <div className="mb-2 flex items-center gap-1 px-1">
                 <FolderTree className="h-2.5 w-2.5 text-rust" />
-                <span className="font-mono text-[5.5px] uppercase tracking-[0.1em] text-espresso/50">stages</span>
+                <span className="font-mono text-[5.5px] uppercase tracking-[0.1em] text-espresso/65">stages</span>
               </div>
               {['01 discovery', '02 capture', '03 synthesis', '04 kit', '05 output'].map((item, index) => (
                 <div
                   key={item}
                   className={cx(
                     'flex items-center gap-1 rounded px-1 py-[3px] font-mono text-[5.5px] leading-none tracking-[0.02em]',
-                    index === 3 ? 'bg-espresso text-bone' : 'text-espresso/55',
+                    index === 3 ? 'bg-espresso text-bone' : 'text-espresso/65',
                   )}
                 >
-                  <span className="opacity-40">{String(index + 1).padStart(2, '0')}</span>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
                   <span className="truncate">{item.slice(3)}</span>
                 </div>
               ))}
               <div className="mt-auto space-y-1">
                 <div className="rounded border border-espresso/15 bg-bone/60 px-1 py-1">
-                  <p className="font-mono text-[5px] uppercase tracking-wider text-espresso/40">completeness</p>
+                  <p className="font-mono text-[5px] uppercase tracking-wider text-espresso/65">completeness</p>
                   <div className="mt-1 h-[3px] overflow-hidden rounded-full bg-espresso/10">
                     <div
                       className="h-full rounded-full bg-rust"
@@ -130,7 +130,7 @@ export function DeskStage({
                   <span className="font-display text-[13px] italic leading-none text-espresso/80">
                     {brand?.name || 'New brand'}
                   </span>
-                  <span className="rounded-full border border-espresso/20 px-1.5 py-[2px] font-mono text-[5px] uppercase tracking-[0.1em] text-espresso/45">
+                  <span className="rounded-full border border-espresso/20 px-1.5 py-[2px] font-mono text-[5px] uppercase tracking-[0.1em] text-espresso/65">
                     {brand?.website ? host(brand.website) : 'capture'}
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export function DeskStage({
                     {(brand?.keywords ?? ['warm', 'direct', 'useful']).slice(0, 3).map((keyword) => (
                       <span
                         key={keyword}
-                        className="rounded-full border border-espresso/15 px-1.5 py-[1px] font-mono text-[4.5px] uppercase tracking-[0.08em] text-espresso/45"
+                        className="rounded-full border border-espresso/15 px-1.5 py-[1px] font-mono text-[4.5px] uppercase tracking-[0.08em] text-espresso/65"
                       >
                         {keyword}
                       </span>
@@ -156,7 +156,7 @@ export function DeskStage({
                     colors.slice(0, 3).map((color) => (
                       <div key={color.hex} className="overflow-hidden rounded-[3px] border border-espresso/10">
                         <div className="h-5" style={{ backgroundColor: color.hex }} />
-                        <p className="px-1 py-[2px] font-mono text-[4px] uppercase tracking-wide text-espresso/40">
+                        <p className="px-1 py-[2px] font-mono text-[4px] uppercase tracking-wide text-espresso/65">
                           {color.role}
                         </p>
                       </div>
@@ -195,10 +195,10 @@ export function DeskStage({
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[4.5px] uppercase tracking-[0.1em] text-rust">brand kit</span>
-                  <span className="font-mono text-[4.5px] text-espresso/45">{brand?.meta.completeness ?? 0}%</span>
+                  <span className="font-mono text-[4.5px] text-espresso/65">{brand?.meta.completeness ?? 0}%</span>
                 </div>
                 <p className="mt-0.5 truncate font-display text-[9px] leading-none">{brand?.name || 'Untitled'}</p>
-                <p className="mt-0.5 truncate font-mono text-[4px] leading-tight text-espresso/40">
+                <p className="mt-0.5 truncate font-mono text-[4px] leading-tight text-espresso/65">
                   {brand?.tagline || 'A kit, not a mood board.'}
                 </p>
               </div>
@@ -235,7 +235,7 @@ export function DeskStage({
                   key={index}
                   className={cx(
                     'grid h-4 w-4 place-items-center rounded-full',
-                    active ? 'bg-espresso text-bone' : 'text-espresso/40',
+                    active ? 'bg-espresso text-bone' : 'text-espresso/65',
                   )}
                 >
                   <Icon className="h-2 w-2" />
@@ -250,7 +250,7 @@ export function DeskStage({
               'absolute inset-x-10 bottom-7 rounded border px-2 py-1 font-mono text-[5px] tracking-[0.04em] transition-all',
               zone === 'console'
                 ? 'border-marigold bg-espresso text-bone'
-                : 'border-espresso/10 bg-bone/85 text-espresso/45 backdrop-blur',
+                : 'border-espresso/10 bg-bone/85 text-espresso/65 backdrop-blur',
             )}
           >
             {isRunning ? (

@@ -153,7 +153,7 @@ function AddSourceModal({ open, onClose }: { open: boolean; onClose: () => void 
             onClick={() => setTab(id)}
             className={cx(
               'flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-colors',
-              tab === id ? 'bg-espresso text-bone' : 'text-espresso/55 hover:text-espresso',
+              tab === id ? 'bg-espresso text-bone' : 'text-espresso/65 hover:text-espresso',
             )}
           >
             <Icon className="h-3.5 w-3.5" /> {label}
@@ -441,7 +441,7 @@ export function LibraryPage() {
                 onClick={() => setKind(id)}
                 className={cx(
                   'shrink-0 rounded-full px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors',
-                  kind === id ? 'bg-espresso text-bone' : 'text-espresso/50 hover:bg-espresso/5',
+                  kind === id ? 'bg-espresso text-bone' : 'text-espresso/65 hover:bg-espresso/5',
                 )}
               >
                 {label}
@@ -560,7 +560,7 @@ export function LibraryPage() {
                     )}
                     <div className="mt-auto flex flex-wrap gap-1 pt-4">
                       {sourceMeta(source).slice(0, 3).map((bit) => (
-                        <span key={bit} className="rounded border border-espresso/10 bg-bone px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.06em] text-espresso/50">
+                        <span key={bit} className="rounded border border-espresso/10 bg-bone px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.06em] text-espresso/65">
                           {bit}
                         </span>
                       ))}
@@ -569,7 +569,7 @@ export function LibraryPage() {
                       <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted">
                         {formatDate(source.capturedAt)}
                       </span>
-                      <span className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.1em] text-espresso/45 transition-colors group-hover:text-rust">
+                      <span className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.1em] text-espresso/65 transition-colors group-hover:text-rust">
                         Read <ArrowUpRight className="h-2.5 w-2.5" />
                       </span>
                     </div>

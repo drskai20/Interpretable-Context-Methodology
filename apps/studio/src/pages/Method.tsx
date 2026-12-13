@@ -340,7 +340,7 @@ export function MethodPage() {
                   </div>
                   <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{stage.job}</p>
                   {stage.outputFiles.length > 0 && (
-                    <p className="mt-1 truncate font-mono text-[8.5px] text-espresso/40">
+                    <p className="mt-1 truncate font-mono text-[8.5px] text-espresso/65">
                       {stage.outputFiles.slice(0, 3).join(' · ')}
                     </p>
                   )}
@@ -396,7 +396,7 @@ export function MethodPage() {
                     'rounded-full border px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.1em] transition-colors',
                     layer === value
                       ? 'border-espresso bg-espresso text-bone'
-                      : 'border-espresso/15 text-espresso/50 hover:border-espresso/40',
+                      : 'border-espresso/15 text-espresso/65 hover:border-espresso/40',
                   )}
                 >
                   {value === 'all' ? 'All' : `L${value}`}

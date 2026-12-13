@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Fold is local-first. There is nothing private to index here.
