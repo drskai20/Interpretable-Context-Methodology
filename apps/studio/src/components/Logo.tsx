@@ -6,7 +6,7 @@ export function LogoMark({ className }: { className?: string }) {
       <rect x="7" y="7" width="45" height="50" rx="5" fill="currentColor" opacity="0.04" />
       <rect x="7" y="7" width="45" height="50" rx="5" stroke="currentColor" strokeWidth="3" />
       <path d="M52 7v18H34" fill="#FA8F21" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M20 26v17M20 26h14M20 34h9" stroke="#B5562A" strokeWidth="3" strokeLinecap="round" />
+      <path d="M20 26v17M20 26h14M20 34h9" stroke="#A94E24" strokeWidth="3" strokeLinecap="round" />
       <path d="M38 34.5 55 42l-7.2 2.3L45 52z" fill="#F7F2E8" stroke="currentColor" strokeWidth="2.5" />
       <path d="M38 34.5 55 42l-7.2 2.3L45 52z" fill="currentColor" opacity=".08" />
     </svg>

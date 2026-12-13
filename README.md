@@ -269,7 +269,7 @@ pnpm seed
 | Sand | `#EFE6D6` |
 | Espresso | `#2A1A12` |
 | Ink | `#14110F` |
-| Rust | `#B5562A` |
+| Rust | `#A94E24` |
 | Marigold | `#FA8F21` |
 | Teal | `#17666B` |
 

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   brandSlugFromUrl,
+  canonicalUrl,
   computeCompleteness,
   hostOf,
   id,
@@ -378,7 +379,7 @@ function registerCaptureSource(slug: string, capture: SiteCapture, note: string)
   const host = hostOf(capture.finalUrl);
   const file = path.join(paths.shared, `${slugify(host)}.md`);
   fs.writeFileSync(file, note, 'utf8');
-  const existing = listSources(slug).find((s) => s.url === capture.finalUrl);
+  const existing = listSources(slug).find((s) => canonicalUrl(s.url ?? '') === canonicalUrl(capture.finalUrl));
   const text = `${capture.title}\n\n${capture.description}\n\n${capture.text}\n\n${note}`;
   let sourceId: string;
   if (existing) {
@@ -409,7 +410,12 @@ function registerCaptureSource(slug: string, capture: SiteCapture, note: string)
     capturedAt: capture.fetchedAt,
     note: path.relative(workspacePath(slug), file).split(path.sep).join('/'),
   };
-  index.sources = [entry, ...index.sources.filter((s) => (s as { url?: string }).url !== capture.finalUrl)].slice(0, 50);
+  index.sources = [
+    entry,
+    ...index.sources.filter(
+      (s) => canonicalUrl((s as { url?: string }).url ?? '') !== canonicalUrl(capture.finalUrl),
+    ),
+  ].slice(0, 50);
   fs.writeFileSync(indexFile, JSON.stringify(index, null, 2), 'utf8');
   return sourceId;
 }
@@ -492,7 +498,7 @@ async function executeStep(
       ctx.brand = readBrand(ctx.workspace);
       ctx.brand.sources = [
         { url: capture.finalUrl, title: capture.title, capturedAt: now(), kind: 'paper' },
-        ...ctx.brand.sources.filter((s) => s.url !== capture.finalUrl),
+        ...ctx.brand.sources.filter((s) => canonicalUrl(s.url) !== canonicalUrl(capture.finalUrl)),
       ];
       saveBrand(ctx.workspace, ctx.brand);
       const paperCapturePath = path.join(paths.stage02, 'paper-capture.json');

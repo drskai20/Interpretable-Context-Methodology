@@ -187,7 +187,7 @@
     list-style: decimal;
   }
   .markdown li::marker {
-    color: #b5562a;
+    color: #a94e24;
   }
   .markdown a {
     @apply text-rust underline decoration-rust/30 underline-offset-4;

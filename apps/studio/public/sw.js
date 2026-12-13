@@ -1,5 +1,5 @@
 /* Fold studio service worker — an offline shell for the desk, never the API. */
-const VERSION = 'fold-studio-v1';
+const VERSION = 'fold-studio-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './fold-mark.svg'];
 
 self.addEventListener('install', (event) => {
