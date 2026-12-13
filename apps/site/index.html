@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F2E8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Fold — a clerk, not a chatbot</title>
+    <meta
+      name="description"
+      content="Fold is a brand workspace with a clerk. Turn plain-language jobs into numbered folders, an editable brand kit, and a deck you can present. Local-first, open source, free to self-host."
+    />
+    <meta property="og:title" content="Fold — a clerk, not a chatbot" />
+    <meta
+      property="og:description"
+      content="The brand workspace that does the paperwork. Capture the evidence, finish the interview, build the kit, present the deck."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Fold" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fold — a clerk, not a chatbot" />
+    <meta
+      name="twitter:description"
+      content="The brand workspace that does the paperwork. Capture the evidence, finish the interview, build the kit, present the deck."
+    />
+    <meta name="twitter:image" content="./og.png" />
+    <link rel="icon" href="./fold-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-bone text-espresso antialiased">
+    <div class="announce">
+      <div class="announce-track" aria-hidden="true">
+        <span>Open source, local-first, free to self-host</span><span class="star">✳</span>
+        <span>Built on the ICM paper · Engelbart’s clerk, updated</span><span class="star">✳</span>
+        <span>Desktop, web, and mobile from one codebase</span><span class="star">✳</span>
+        <span>Open source, local-first, free to self-host</span><span class="star">✳</span>
+        <span>Built on the ICM paper · Engelbart’s clerk, updated</span><span class="star">✳</span>
+        <span>Desktop, web, and mobile from one codebase</span><span class="star">✳</span>
+      </div>
+    </div>
+
+    <header class="site-header" id="top">
+      <div class="mx-auto flex h-[66px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <a href="#top" class="logo-lockup" aria-label="Fold home">
+          <img src="./fold-mark.svg" alt="" class="h-9 w-9" width="36" height="36" />
+          <span>
+            <span class="logo-word">Fold<span class="text-marigold">.</span></span>
+            <span class="logo-sub">Clerk’s desk</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <a class="nav-link" href="#why">Why Fold</a>
+          <a class="nav-link" href="#product">The workspace</a>
+          <a class="nav-link" href="#method">The method</a>
+          <a class="nav-link" href="#studio">Deliverables</a>
+          <a class="nav-link" href="#agent">The agent</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a class="app-link hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-espresso/55 transition-colors hover:text-espresso sm:flex" href="/app/">
+            Sign in
+          </a>
+          <a class="btn-primary app-link hidden sm:inline-flex" href="/app/">
+            Open the desk
+            <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="menu-btn lg:hidden" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="flex items-center justify-between border-b border-espresso/10 px-5 py-4">
+        <span class="logo-word text-2xl">Fold<span class="text-marigold">.</span></span>
+        <button class="menu-btn" id="menu-close" aria-label="Close menu">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 5 10 10M15 5 5 15" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav class="flex flex-col px-4 py-4" aria-label="Mobile">
+        <a href="#why">Why Fold</a>
+        <a href="#product">The workspace</a>
+        <a href="#method">The method</a>
+        <a href="#studio">Deliverables</a>
+        <a href="#agent">The agent</a>
+        <a href="#open">Open source</a>
+      </nav>
+      <div class="border-t border-espresso/10 px-5 py-5">
+        <a href="/app/" class="btn-primary app-link w-full justify-center">Open the desk</a>
+        <p class="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.14em] text-muted">Free · local-first · no card</p>
+      </div>
+    </div>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-10 lg:px-8 lg:pb-24 lg:pt-20">
+          <div class="relative">
+            <div class="flex flex-wrap items-center gap-2">
+              <p class="kicker">Fold · a brand workspace</p>
+              <span class="dot-sep" aria-hidden="true"></span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-teal/30 bg-teal/5 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.12em] text-teal">
+                <span class="h-1.5 w-1.5 rounded-full bg-teal"></span> v0.1 · open beta
+              </span>
+            </div>
+
+            <h1 id="hero-title" class="display mt-5 text-[64px] leading-[0.88] tracking-[-0.045em] sm:text-[86px] lg:text-[96px]">
+              A clerk,<br />
+              not a <em class="relative inline-block text-rust">
+                chatbot
+                <svg class="swoop" viewBox="0 0 260 16" fill="none" aria-hidden="true"><path d="M2 11C74 4 175 3 258 9" stroke="#FA8F21" stroke-width="4" stroke-linecap="round"/></svg>
+              </em>.
+            </h1>
+
+            <p class="mt-6 max-w-[510px] text-[16px] leading-[1.62] text-espresso/68 sm:text-[17px]">
+              Fold turns plain-language jobs into numbered folders, an editable brand kit, and a deck you can present.
+              Your computer does the paperwork. <span class="font-medium text-espresso">You do the thinking.</span>
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="/app/" class="btn-primary app-link px-5 py-3 text-[13px]">
+                Open the desk
+                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="#demo" class="btn-outline px-4 py-3 text-[13px]">
+                <svg class="h-3.5 w-3.5 text-rust" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.8v10.4L13 8z"/></svg>
+                Watch it think
+              </a>
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted">
+              <span class="flex items-center gap-1.5"><svg class="h-3 w-3 text-teal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 8.5 3 3 7-8" stroke-linecap="round" stroke-linejoin="round"/></svg> Free to self-host</span>
+              <span class="flex items-center gap-1.5"><svg class="h-3 w-3 text-teal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 8.5 3 3 7-8" stroke-linecap="round" stroke-linejoin="round"/></svg> Files on your disk</span>
+              <span class="flex items-center gap-1.5"><svg class="h-3 w-3 text-teal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 8.5 3 3 7-8" stroke-linecap="round" stroke-linejoin="round"/></svg> No card</span>
+            </div>
+
+            <div class="mt-9 flex items-center gap-3 border-t border-espresso/12 pt-4">
+              <span class="grid h-8 w-8 place-items-center rounded-full border border-espresso/20 bg-cream">
+                <span class="font-display text-lg italic text-rust">E</span>
+              </span>
+              <p class="max-w-[340px] text-[10.5px] leading-relaxed text-muted">
+                Named for Engelbart’s <em>clerk</em>: a computer that composes symbols with you, not for you.
+                <a href="#method" class="link-underline">The lineage →</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE DESK -->
+          <div class="relative" id="demo">
+            <div class="absolute -left-5 -top-7 hidden rotate-[-7deg] rounded-sm border border-espresso/20 bg-marigold px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] shadow-offset-sm sm:block">
+              Try a job ↓
+            </div>
+            <div class="desk-window">
+              <div class="desk-chrome">
+                <div class="flex items-center gap-1.5">
+                  <span class="traffic bg-[#E8836B]"></span><span class="traffic bg-[#E9C46A]"></span><span class="traffic bg-[#8DB58A]"></span>
+                </div>
+                <div class="desk-address">
+                  <svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="6.5" rx="1.4"/><path d="M5.5 7V5.4a2.5 2.5 0 0 1 5 0V7"/></svg>
+                  fold / clerk
+                </div>
+                <span class="font-mono text-[8px] uppercase tracking-[0.14em] text-bone/40">live</span>
+              </div>
+
+              <div class="desk-body">
+                <aside class="desk-rail" aria-hidden="true">
+                  <span class="rail-item rail-active">⌘ <span>Desk</span></span>
+                  <span class="rail-item">◒ <span>Brand kit</span></span>
+                  <span class="rail-item">▤ <span>Library</span></span>
+                  <span class="rail-item">▣ <span>Studio</span></span>
+                  <span class="mt-auto block px-2 pb-1 font-mono text-[7px] uppercase tracking-[0.12em] text-bone/25">04 kit · 78%</span>
+                </aside>
+
+                <div class="min-w-0 flex-1 p-4 sm:p-5">
+                  <div class="flex items-center justify-between">
+                    <p class="font-mono text-[8px] uppercase tracking-[0.16em] text-rust">New job · <span id="demo-scenario-label">capture</span></p>
+                    <span class="flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.1em] text-muted"><span class="h-1 w-1 rounded-full bg-teal"></span> Clerk</span>
+                  </div>
+
+                  <div id="demo-command" class="demo-command mt-3 min-h-[64px] text-[15px] leading-snug tracking-[-0.01em] sm:text-[16px]">
+                    Scrape https://www.blaze.ai and build the brand kit.
+                  </div>
+
+                  <div class="mt-3 flex flex-wrap gap-1" id="demo-scenarios">
+                    <button class="demo-chip is-active" type="button" data-scenario="capture">Build the kit</button>
+                    <button class="demo-chip" type="button" data-scenario="deck">Make a deck</button>
+                    <button class="demo-chip" type="button" data-scenario="proposal">Draft a proposal</button>
+                  </div>
+
+                  <ol class="demo-steps mt-4" id="demo-steps">
+                    <li data-step><span class="step-mark"></span><span class="step-text">Reading the page</span><span class="step-state">waiting</span></li>
+                    <li data-step><span class="step-mark"></span><span class="step-text">Keeping the evidence</span><span class="step-state">waiting</span></li>
+                    <li data-step><span class="step-mark"></span><span class="step-text">Writing the folder</span><span class="step-state">waiting</span></li>
+                    <li data-step><span class="step-mark"></span><span class="step-text">Setting the review gate</span><span class="step-state">waiting</span></li>
+                  </ol>
+
+                  <div class="mt-4 flex items-center justify-between gap-2 border-t border-espresso/10 pt-3">
+                    <span class="font-mono text-[7.5px] uppercase tracking-[0.12em] text-muted">Only the URLs you name</span>
+                    <button id="demo-run" class="demo-run" type="button">
+                      <svg class="h-3 w-3" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.8v10.4L13 8z"/></svg>
+                      <span>Run the job</span>
+                    </button>
+                  </div>
+
+                  <div class="demo-result" id="demo-result" aria-live="polite">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <p class="font-mono text-[7.5px] uppercase tracking-[0.14em] text-marigold">Output · layer 4</p>
+                        <p class="mt-1 font-display text-[21px] leading-none text-bone" id="demo-result-title">Blaze brand kit</p>
+                      </div>
+                      <span class="rounded-full border border-bone/20 px-2 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-bone/55" id="demo-result-tag">78% complete</span>
+                    </div>
+                    <p class="mt-2 text-[10.5px] leading-relaxed text-bone/55" id="demo-result-body">
+                      Palette, type, offers, proof, and six honest gaps. Ready to finish with the founder.
+                    </p>
+                    <div class="mt-2.5 flex flex-wrap gap-1" id="demo-result-chips">
+                      <span class="result-chip">7 colors</span><span class="result-chip">3 typefaces</span><span class="result-chip">brand.json</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-3 flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.14em] text-muted">
+              <span>Cursor · visible, armed, yours</span>
+              <span id="demo-clock">00:00:12</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="mx-auto max-w-[1280px] px-4 pb-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-espresso/15 bg-espresso/15 sm:grid-cols-4">
+            <div class="bg-bone px-4 py-3.5"><p class="stat-value">5</p><p class="stat-label">numbered stages</p></div>
+            <div class="bg-bone px-4 py-3.5"><p class="stat-value">1</p><p class="stat-label">agent, not a swarm</p></div>
+            <div class="bg-bone px-4 py-3.5"><p class="stat-value">0</p><p class="stat-label">databases to rent</p></div>
+            <div class="bg-bone px-4 py-3.5"><p class="stat-value">100<span class="text-[18px]">%</span></p><p class="stat-label">yours to zip</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Brand kit from a URL</span><i>✳</i><span>A deck in the brand’s voice</span><i>✳</i><span>Receipts for every claim</span><i>✳</i><span>Proposals without the blank page</span><i>✳</i><span>Folders, not chat logs</span><i>✳</i>
+          <span>Brand kit from a URL</span><i>✳</i><span>A deck in the brand’s voice</span><i>✳</i><span>Receipts for every claim</span><i>✳</i><span>Proposals without the blank page</span><i>✳</i><span>Folders, not chat logs</span><i>✳</i>
+        </div>
+      </div>
+
+      <!-- THESIS -->
+      <section class="section" id="why" aria-labelledby="why-title">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div class="reveal">
+              <p class="kicker">01 · The thesis</p>
+              <h2 id="why-title" class="display mt-4 text-[44px] leading-[0.96] tracking-[-0.035em] sm:text-[56px]">
+                Most AI gives you<br />a chat log.<br />
+                You need a <em class="text-rust">desk</em>.
+              </h2>
+              <p class="mt-6 max-w-[440px] text-[14.5px] leading-[1.7] text-espresso/65">
+                A chat window forgets the work. A brand does not live in paragraphs; it lives in a palette, a voice, a set of offers, a deck that closes. Fold is built around the artifacts, not the conversation.
+              </p>
+              <a href="#product" class="btn-outline mt-7 px-4 py-2.5 text-[12px]">
+                See the workspace
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+
+            <div class="space-y-0 border-t border-espresso/15">
+              <article class="thesis-row reveal">
+                <span class="thesis-num">01</span>
+                <div>
+                  <h3 class="thesis-title">The work is a sequence, not a prompt.</h3>
+                  <p class="thesis-body">Capture, synthesis, kit, deliverable. Each stage has one job, a contract, and a review gate. The judgment stays with you.</p>
+                </div>
+              </article>
+              <article class="thesis-row reveal">
+                <span class="thesis-num">02</span>
+                <div>
+                  <h3 class="thesis-title">The context is files, not a secret.</h3>
+                  <p class="thesis-body">AGENT.md, CONTEXT.md, stage contracts, references. Plain markdown you can open, edit, commit, and hand to a colleague.</p>
+                </div>
+              </article>
+              <article class="thesis-row reveal">
+                <span class="thesis-num">03</span>
+                <div>
+                  <h3 class="thesis-title">The output is an artifact, not an answer.</h3>
+                  <p class="thesis-body">A brand.json, a citable library, an HTML deck and an editable PPTX. Real files, in a real folder, on your disk.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="pull-card reveal mt-14 grid gap-6 p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
+            <span class="pull-mark" aria-hidden="true">“</span>
+            <div>
+              <p class="font-display text-[26px] leading-[1.15] tracking-[-0.02em] sm:text-[32px]">
+                The entity to be produced will exhibit more of what can be called intelligence than an unaided human could.
+              </p>
+              <p class="mt-3 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted">
+                Douglas C. Engelbart · Augmenting Human Intellect · 1962
+              </p>
+            </div>
+            <div class="hidden h-20 w-px bg-espresso/10 lg:block"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT -->
+      <section class="section border-t border-espresso/10 bg-sand/35" id="product" aria-labelledby="product-title">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-end justify-between gap-5">
+            <div class="reveal max-w-[660px]">
+              <p class="kicker">02 · The workspace</p>
+              <h2 id="product-title" class="display mt-4 text-[44px] leading-[0.96] tracking-[-0.035em] sm:text-[58px]">
+                One folder. Three <em class="text-rust">surfaces</em>.
+              </h2>
+            </div>
+            <p class="reveal max-w-[330px] pb-1 text-[12.5px] leading-relaxed text-muted">
+              The kit is the factory. The library is the evidence. The studio is the product. All three read the same files.
+            </p>
+          </div>
+
+          <div class="mt-9 grid gap-4 lg:grid-cols-3">
+            <!-- Brand kit card -->
+            <a href="/app/#/brand" class="product-card app-link reveal group">
+              <div class="flex items-center justify-between">
+                <span class="product-tag border-rust/25 bg-rust/5 text-rust">01 · Brand kit</span>
+                <svg class="h-4 w-4 text-espresso/25 transition-colors group-hover:text-rust" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 14 14 6M7.5 6H14v6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 class="mt-3 font-display text-[30px] leading-none tracking-[-0.02em]">The source of truth.</h3>
+              <p class="mt-2 text-[12px] leading-relaxed text-espresso/60">
+                Palette, type, voice, offers, proof, objections. Captured from the site, finished by the founder, editable as JSON.
+              </p>
+
+              <div class="mock-kit mt-5">
+                <div class="mock-kit-head">
+                  <div>
+                    <p class="font-display text-[23px] leading-none">Blaze<span class="text-marigold">.</span></p>
+                    <p class="mt-1 font-mono text-[6.5px] uppercase tracking-[0.12em] text-bone/45">AI marketing for teams of one</p>
+                  </div>
+                  <span class="mock-ring">78%</span>
+                </div>
+                <div class="mt-4 flex gap-1">
+                  <span class="h-5 flex-1 rounded-sm" style="background:#f7f2e8"></span>
+                  <span class="h-5 flex-1 rounded-sm" style="background:#2a1a12"></span>
+                  <span class="h-5 flex-1 rounded-sm" style="background:#d71f17"></span>
+                  <span class="h-5 flex-1 rounded-sm" style="background:#fa8f21"></span>
+                  <span class="h-5 flex-1 rounded-sm" style="background:#17666b"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-3 gap-1.5 font-mono text-[6px] uppercase tracking-[0.1em] text-bone/45">
+                  <span>7 colors</span><span>3 typefaces</span><span>6 gaps</span>
+                </div>
+              </div>
+              <span class="product-foot">Open the brand kit <span>→</span></span>
+            </a>
+
+            <!-- Library card -->
+            <a href="/app/#/library" class="product-card app-link reveal group">
+              <div class="flex items-center justify-between">
+                <span class="product-tag border-teal/25 bg-teal/5 text-teal">02 · Library</span>
+                <svg class="h-4 w-4 text-espresso/25 transition-colors group-hover:text-teal" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 14 14 6M7.5 6H14v6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 class="mt-3 font-display text-[30px] leading-none tracking-[-0.02em]">Keep the receipts.</h3>
+              <p class="mt-2 text-[12px] leading-relaxed text-espresso/60">
+                Websites, papers, notes, uploads. Chunked and searchable. A deck cites what is here; if it is not here, Fold says so.
+              </p>
+
+              <div class="mock-library mt-5">
+                <div class="mock-search">
+                  <svg class="h-3 w-3 text-espresso/35" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.3"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
+                  <span>Search the library — “voice”, “pricing”…</span>
+                  <kbd>⌘K</kbd>
+                </div>
+                <div class="mt-2 space-y-1.5">
+                  <div class="mock-source"><span class="source-dot bg-teal"></span><span class="min-w-0 flex-1"><b>Blaze — live site</b><small>blaze.ai · website</small></span><span class="source-arrow">↗</span></div>
+                  <div class="mock-source"><span class="source-dot bg-rust"></span><span class="min-w-0 flex-1"><b>Interpretable Context Methodology</b><small>arxiv.org · paper</small></span><span class="source-arrow">↗</span></div>
+                  <div class="mock-source"><span class="source-dot bg-marigold"></span><span class="min-w-0 flex-1"><b>Founder call — launch notes</b><small>note · 2 days ago</small></span><span class="source-arrow">↗</span></div>
+                </div>
+              </div>
+              <span class="product-foot">Open the library <span>→</span></span>
+            </a>
+
+            <!-- Studio card -->
+            <a href="/app/#/studio" class="product-card app-link reveal group">
+              <div class="flex items-center justify-between">
+                <span class="product-tag border-marigold/40 bg-marigold/10 text-espresso/70">03 · Studio</span>
+                <svg class="h-4 w-4 text-espresso/25 transition-colors group-hover:text-marigold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 14 14 6M7.5 6H14v6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 class="mt-3 font-display text-[30px] leading-none tracking-[-0.02em]">Ready to present.</h3>
+              <p class="mt-2 text-[12px] leading-relaxed text-espresso/60">
+                A brief in. A branded deck, an editable PPTX, and a one-page proposal out. Written from the kit, not from vibes.
+              </p>
+
+              <div class="mock-studio mt-5">
+                <div class="mock-slide">
+                  <div class="flex items-center justify-between font-mono text-[6px] uppercase tracking-[0.12em] text-bone/40">
+                    <span>Blaze</span><span>Brand deck · 10 slides</span>
+                  </div>
+                  <p class="mt-4 font-display text-[26px] leading-[0.95] tracking-[-0.02em] text-bone">Be the business<br /><em class="text-marigold">they find</em>.</p>
+                  <div class="mt-3 flex items-end justify-between">
+                    <div class="flex gap-1">
+                      <span class="h-1.5 w-7 rounded-full" style="background:#f7f2e8"></span>
+                      <span class="h-1.5 w-4 rounded-full" style="background:#fa8f21"></span>
+                      <span class="h-1.5 w-3 rounded-full" style="background:#b5562a"></span>
+                    </div>
+                    <span class="font-mono text-[6px] uppercase tracking-[0.1em] text-bone/35">01 / 10</span>
+                  </div>
+                </div>
+                <div class="mt-2 flex gap-1.5">
+                  <span class="mock-file">HTML</span><span class="mock-file">PPTX</span><span class="mock-file">MD</span>
+                  <span class="ml-auto font-mono text-[6.5px] uppercase tracking-[0.1em] text-muted">3 outputs</span>
+                </div>
+              </div>
+              <span class="product-foot">Open the studio <span>→</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERVIEW -->
+      <section class="section" aria-labelledby="interview-title">
+        <div class="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16 lg:px-8">
+          <div class="reveal">
+            <p class="kicker">03 · Human in the loop</p>
+            <h2 id="interview-title" class="display mt-4 text-[44px] leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+              The website gets<br />you to <em class="text-rust">78%</em>.<br />
+              The founder<br />finishes it.
+            </h2>
+            <p class="mt-6 max-w-[460px] text-[14.5px] leading-[1.7] text-espresso/65">
+              A scraper can read what is public. It cannot know why you started, what customers actually say, or which objection keeps killing the deal. Fold asks for exactly that — once — and writes the answers into the kit.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="chip">16 questions</span>
+              <span class="chip">weighted completeness</span>
+              <span class="chip">no invented proof</span>
+            </div>
+          </div>
+
+          <div class="interview-card reveal">
+            <div class="flex items-center justify-between border-b border-espresso/10 px-5 py-3">
+              <p class="font-mono text-[8.5px] uppercase tracking-[0.14em] text-rust">Founder interview · 06 / 16</p>
+              <span class="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">autosaved</span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <p class="font-display text-[25px] leading-[1.15] tracking-[-0.02em] sm:text-[29px]">
+                What do customers say when they describe the problem — in their words, not yours?
+              </p>
+              <p class="mt-2 text-[11px] leading-relaxed text-muted">The phrases a stranger uses are worth more than a positioning statement. Paste them raw.</p>
+
+              <div class="answer-box mt-4">
+                <p>“I know what we sound like. I just can’t get it out of my head and onto the page before the pitch.”</p>
+                <p class="mt-2">“We have six versions of our own deck. None of them are current.”</p>
+                <span class="caret"></span>
+              </div>
+
+              <div class="mt-4 grid gap-2 sm:grid-cols-3">
+                <div class="gap-pill gap-done"><span>✓</span> One-liner</div>
+                <div class="gap-pill gap-done"><span>✓</span> Palette</div>
+                <div class="gap-pill gap-open"><span>○</span> Founder story</div>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-espresso/10 pt-3.5">
+                <p class="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">Writes to brand.json</p>
+                <button class="btn-primary px-3.5 py-2 text-[11px]" type="button" disabled>Save answer →</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-espresso px-5 py-3 text-bone">
+              <span class="font-mono text-[8px] uppercase tracking-[0.12em] text-bone/55">Completeness</span>
+              <div class="flex items-center gap-2">
+                <div class="h-1 w-24 overflow-hidden rounded-full bg-bone/15"><div class="h-full w-[78%] rounded-full bg-marigold"></div></div>
+                <span class="font-mono text-[9px] text-marigold">78%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METHOD -->
+      <section class="method" id="method" aria-labelledby="method-title">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+            <div class="reveal lg:sticky lg:top-24 lg:self-start">
+              <p class="kicker text-marigold">04 · The method</p>
+              <h2 id="method-title" class="display mt-4 text-[46px] leading-[0.93] tracking-[-0.04em] text-bone sm:text-[60px]">
+                The folder<br />is the <em class="text-marigold">agent</em>.
+              </h2>
+              <p class="mt-6 max-w-[420px] text-[14px] leading-[1.7] text-bone/55">
+                Fold is built on the Interpretable Context Methodology: numbered folders are stages, markdown files are the prompts, and one agent reads only what the current stage names. No black-box orchestration.
+              </p>
+              <div class="mt-7 space-y-3">
+                <a class="cite-link" href="https://arxiv.org/abs/2603.16021" target="_blank" rel="noreferrer">
+                  <span class="cite-num">01</span>
+                  <span class="min-w-0 flex-1"><b>Interpretable Context Methodology</b><small>Van Clief &amp; McDermott · arXiv:2603.16021 · 2026</small></span>
+                  <span>↗</span>
+                </a>
+                <a class="cite-link" href="https://www.dougengelbart.org/content/view/138/" target="_blank" rel="noreferrer">
+                  <span class="cite-num">02</span>
+                  <span class="min-w-0 flex-1"><b>Augmenting Human Intellect</b><small>Douglas C. Engelbart · SRI · 1962</small></span>
+                  <span>↗</span>
+                </a>
+              </div>
+              <blockquote class="mt-8 border-l-2 border-marigold/60 pl-4">
+                <p class="font-display text-[22px] italic leading-snug text-bone/80">“One stage, one job. Plain text as the interface. Every output is an edit surface.”</p>
+                <footer class="mt-2 font-mono text-[8px] uppercase tracking-[0.14em] text-bone/35">The ICM protocol, in three of its five principles</footer>
+              </blockquote>
+            </div>
+
+            <div>
+              <div class="folder-tree reveal">
+                <div class="tree-bar">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2 w-2 rounded-full bg-bone/15"></span><span class="h-2 w-2 rounded-full bg-bone/15"></span><span class="h-2 w-2 rounded-full bg-bone/15"></span>
+                  </div>
+                  <span>workspaces / blaze /</span>
+                  <span class="text-marigold">5 stages · 42 files</span>
+                </div>
+                <div class="tree-body">
+                  <p><span class="tree-dim">├──</span> <span class="tree-file">AGENT.md</span> <span class="tree-note">layer 0 · identity</span></p>
+                  <p><span class="tree-dim">├──</span> <span class="tree-file">CONTEXT.md</span> <span class="tree-note">layer 1 · routing</span></p>
+                  <p><span class="tree-dim">├──</span> <span class="tree-folder">01_brand_discovery/</span></p>
+                  <p class="tree-indent"><span class="tree-dim">├──</span> <span class="tree-file">CONTEXT.md</span> <span class="tree-note">layer 2 · contract</span></p>
+                  <p class="tree-indent"><span class="tree-dim">└──</span> <span class="tree-folder">output/</span> <span class="tree-note">layer 4</span></p>
+                  <p><span class="tree-dim">├──</span> <span class="tree-folder">02_source_capture/</span> <span class="tree-note">sites, papers, uploads</span></p>
+                  <p><span class="tree-dim">├──</span> <span class="tree-folder">03_knowledge_synthesis/</span> <span class="tree-note">claims &amp; receipts</span></p>
+                  <p><span class="tree-dim">├──</span> <span class="tree-folder">04_brand_kit/</span> <span class="tree-note">the factory</span></p>
+                  <p class="tree-indent"><span class="tree-dim">└──</span> <span class="tree-folder">output/</span> <span class="tree-file">brand.json</span> <span class="tree-hot">● 78%</span></p>
+                  <p><span class="tree-dim">├──</span> <span class="tree-folder">05_deliverables/</span> <span class="tree-note">decks &amp; proposals</span></p>
+                  <p class="tree-indent"><span class="tree-dim">└──</span> <span class="tree-folder">output/</span> <span class="tree-file">blaze-brand-deck.html</span></p>
+                  <p><span class="tree-dim">├──</span> <span class="tree-folder">_config/</span> <span class="tree-note">layer 3 · voice, design, templates</span></p>
+                  <p><span class="tree-dim">└──</span> <span class="tree-folder">shared/</span> <span class="tree-note">sources · 3 captured</span></p>
+                </div>
+                <div class="tree-foot">
+                  <span class="text-teal">●</span> readable by any editor
+                  <span class="ml-auto">zip · commit · hand off</span>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+                <div class="layer-chip"><span>L0</span>Identity</div>
+                <div class="layer-chip"><span>L1</span>Routing</div>
+                <div class="layer-chip"><span>L2</span>Contract</div>
+                <div class="layer-chip"><span>L3</span>Factory</div>
+                <div class="layer-chip"><span>L4</span>Product</div>
+              </div>
+
+              <div class="mt-4 grid gap-2 sm:grid-cols-2">
+                <div class="method-note">
+                  <p class="method-note-title">The model reads the folder.</p>
+                  <p>Layer 3 is the factory; layer 4 is the product. The separation means the model never has to guess which context is a rule and which is material.</p>
+                </div>
+                <div class="method-note">
+                  <p class="method-note-title">The human holds the gate.</p>
+                  <p>Every stage ends with a review surface. You can edit the synthesis, swap a proof point, or rewrite a slide. The next stage reads your version.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DELIVERABLES -->
+      <section class="section" id="studio" aria-labelledby="studio-title">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14">
+            <div class="reveal">
+              <p class="kicker">05 · The studio</p>
+              <h2 id="studio-title" class="display mt-4 text-[44px] leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+                From kit to<br /><em class="text-rust">closing</em>.
+              </h2>
+              <p class="mt-6 max-w-[430px] text-[14.5px] leading-[1.7] text-espresso/65">
+                A brief is not a template. Fold chooses an arc, writes in the brand’s voice, lays out real slides, and leaves you an editable PPTX. The markdown outline is the reasoning, in plain text.
+              </p>
+              <ul class="mt-6 space-y-3">
+                <li class="deliverable-row"><span class="deliverable-icon">▣</span><span><b>Brand deck</b><small>6–14 slides · HTML + PPTX + markdown</small></span></li>
+                <li class="deliverable-row"><span class="deliverable-icon">▤</span><span><b>Proposal</b><small>one page · markdown + print-ready HTML</small></span></li>
+                <li class="deliverable-row"><span class="deliverable-icon">◫</span><span><b>Brand kit export</b><small>the whole workspace, zipped</small></span></li>
+              </ul>
+              <a href="/app/#/studio" class="btn-primary app-link mt-7 px-4 py-2.5 text-[12px]">
+                Make something <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+
+            <div class="reveal">
+              <div class="deck-stage">
+                <div class="deck-toolbar">
+                  <div class="flex items-center gap-2">
+                    <span class="grid h-6 w-6 place-items-center rounded-full bg-espresso font-mono text-[8px] text-bone">B</span>
+                    <span class="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">blaze-brand-deck.html</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button class="deck-btn" id="deck-prev" type="button" aria-label="Previous slide">←</button>
+                    <span class="font-mono text-[8px] text-muted" id="deck-count">01 / 03</span>
+                    <button class="deck-btn" id="deck-next" type="button" aria-label="Next slide">→</button>
+                  </div>
+                </div>
+
+                <div class="deck-viewport" id="deck-viewport">
+                  <article class="deck-slide is-active" data-title="Cover">
+                    <div class="slide-top"><span>BLAZE · BRAND DECK</span><span>2026</span></div>
+                    <div class="slide-main">
+                      <p class="slide-eyebrow">AI marketing for teams of one</p>
+                      <h3 class="slide-title">Be the business<br /><em>they find</em>.</h3>
+                      <p class="slide-sub">A brand system for the person doing all of it.</p>
+                    </div>
+                    <div class="slide-foot"><span class="slide-swatches"><i style="background:#f7f2e8"></i><i style="background:#d71f17"></i><i style="background:#fa8f21"></i><i style="background:#17666b"></i></span><span>01</span></div>
+                  </article>
+
+                  <article class="deck-slide" data-title="The idea">
+                    <div class="slide-top"><span>THE IDEA</span><span>BLAZE</span></div>
+                    <div class="slide-main grid gap-5 sm:grid-cols-[1.2fr_0.8fr] sm:items-end">
+                      <div>
+                        <p class="slide-eyebrow">Positioning</p>
+                        <h3 class="slide-title text-[38px] sm:text-[46px]">Marketing is a<br /><em>team sport</em><br />of one.</h3>
+                      </div>
+                      <p class="slide-body">The tools got smarter. The team did not get bigger. Blaze turns a solo operator into a full go-to-market desk — without the handoffs.</p>
+                    </div>
+                    <div class="slide-foot"><span>Blaze · brand.json</span><span>02</span></div>
+                  </article>
+
+                  <article class="deck-slide" data-title="Proof">
+                    <div class="slide-top"><span>THE PROOF</span><span>BLAZE</span></div>
+                    <div class="slide-main">
+                      <p class="slide-eyebrow">Why it works</p>
+                      <div class="grid gap-4 sm:grid-cols-3">
+                        <div class="slide-stat"><b>3×</b><span>faster launch cycle</span></div>
+                        <div class="slide-stat"><b>1</b><span>desk, not six tools</span></div>
+                        <div class="slide-stat"><b>78%</b><span>kit, before the interview</span></div>
+                      </div>
+                      <p class="slide-body mt-5 max-w-[430px]">Every claim traced to a source in the library. If the receipt is missing, the slide says so — it does not invent a number.</p>
+                    </div>
+                    <div class="slide-foot"><span>Source: shared/sources/blaze-ai.md</span><span>03</span></div>
+                  </article>
+                </div>
+
+                <div class="deck-dots" role="tablist" aria-label="Slides">
+                  <button class="deck-dot is-active" type="button" data-slide="0" aria-label="Slide 1"></button>
+                  <button class="deck-dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+                  <button class="deck-dot" type="button" data-slide="2" aria-label="Slide 3"></button>
+                </div>
+              </div>
+              <div class="mt-2 flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                <span>Rendered from brand.json</span>
+                <span>Arrow keys work</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AGENT -->
+      <section class="agent-section" id="agent" aria-labelledby="agent-title">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14">
+            <div class="reveal">
+              <p class="kicker text-teal">06 · The agent</p>
+              <h2 id="agent-title" class="display mt-4 text-[44px] leading-[0.95] tracking-[-0.035em] sm:text-[56px]">
+                A mouse with<br />a <em class="text-teal">method</em>.
+              </h2>
+              <p class="mt-6 max-w-[460px] text-[14.5px] leading-[1.7] text-espresso/65">
+                Clerk works the folder, not just the chat: create the workspace, capture the site, keep the evidence, write the kit, and open the built deck. The cursor is visible. Every action is streamed. Nothing runs in the dark.
+              </p>
+
+              <div class="mt-7 grid gap-2 sm:grid-cols-2">
+                <div class="agent-feature"><span class="agent-dot bg-rust"></span><div><b>Armed, not autonomous</b><small>A visible cursor and a stop switch. You name the URLs; it does not wander.</small></div></div>
+                <div class="agent-feature"><span class="agent-dot bg-teal"></span><div><b>Local by default</b><small>SQLite and folders on your machine. Optional model keys; no account required.</small></div></div>
+                <div class="agent-feature"><span class="agent-dot bg-marigold"></span><div><b>Runs the office</b><small>Scrape, create folders, write files, open the preview, export the kit.</small></div></div>
+                <div class="agent-feature"><span class="agent-dot bg-espresso"></span><div><b>Same code, every screen</b><small>Web today. Tauri 2 shell for macOS, Windows, Linux, iOS, Android.</small></div></div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <a href="/app/" class="btn-primary app-link px-4 py-2.5 text-[12px]">Run it in the browser</a>
+                <a href="#open" class="btn-outline px-4 py-2.5 text-[12px]">Build the native shell</a>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <div class="os-window">
+                <div class="os-bar">
+                  <span class="font-mono text-[8px] uppercase tracking-[0.12em] text-bone/45">macOS · Fold.app</span>
+                  <div class="flex gap-1.5"><span class="h-2 w-2 rounded-full bg-bone/20"></span><span class="h-2 w-2 rounded-full bg-bone/20"></span><span class="h-2 w-2 rounded-full bg-bone/20"></span></div>
+                </div>
+                <div class="os-desktop">
+                  <div class="os-folder"><span class="os-folder-icon">▰</span><span>Blaze</span></div>
+                  <div class="os-folder"><span class="os-folder-icon">▰</span><span>Northstar</span></div>
+                  <div class="os-folder"><span class="os-folder-icon">▰</span><span>Archive</span></div>
+                  <div class="os-clerk-card">
+                    <div class="flex items-center gap-2">
+                      <span class="grid h-6 w-6 place-items-center rounded-full bg-espresso text-bone"><span class="font-display text-sm italic">C</span></span>
+                      <div><p class="font-mono text-[7px] uppercase tracking-[0.12em] text-rust">Clerk is acting</p><p class="text-[10px] font-medium">Writing the brand kit</p></div>
+                    </div>
+                    <div class="mt-3 space-y-1.5">
+                      <div class="os-step"><span class="os-check">✓</span> Captured blaze.ai <span>12s</span></div>
+                      <div class="os-step"><span class="os-check">✓</span> Saved logo + palette <span>3s</span></div>
+                      <div class="os-step os-step-active"><span class="os-spin"></span> Creating 04_brand_kit <span>now</span></div>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between border-t border-espresso/10 pt-2">
+                      <span class="font-mono text-[7px] uppercase tracking-[0.1em] text-muted">folder · armed</span>
+                      <span class="rounded-full bg-rust px-2 py-0.5 font-mono text-[6.5px] uppercase tracking-[0.1em] text-bone">Stop</span>
+                    </div>
+                  </div>
+                  <div class="os-cursor" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="#2A1A12" stroke="#F7F2E8" stroke-width="1.4"><path d="M5 3l15 8-7 1.7L9.5 21z"/></svg>
+                    <span class="os-cursor-label">Clerk</span>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-2 flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                <span>Screen control is a separate, armed capability</span>
+                <span>local · opt-in</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPEN SOURCE -->
+      <section class="section bg-sand/40" id="open" aria-labelledby="open-title">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="reveal mx-auto max-w-[700px] text-center">
+            <p class="kicker">07 · The deal</p>
+            <h2 id="open-title" class="display mt-4 text-[44px] leading-[0.95] tracking-[-0.035em] sm:text-[58px]">
+              Free is the <em class="text-rust">feature</em>.
+            </h2>
+            <p class="mt-4 text-[14.5px] leading-[1.7] text-espresso/65">
+              Fold is open source and local-first. Run it on your laptop for nothing. Keep the folder when you leave. If you want the hosted version, that is a different business — and it does not change the files.
+            </p>
+          </div>
+
+          <div class="mt-9 grid gap-4 md:grid-cols-3">
+            <div class="price-card reveal">
+              <p class="font-mono text-[8.5px] uppercase tracking-[0.14em] text-rust">Solo · local</p>
+              <p class="mt-3 font-display text-[52px] leading-none">$0<span class="ml-1 font-sans text-[12px] font-normal tracking-normal text-muted">forever</span></p>
+              <p class="mt-2 text-[12px] leading-relaxed text-muted">The whole product, on your machine. SQLite, folders, and optional model keys.</p>
+              <ul class="mt-5 space-y-2 text-[12px]">
+                <li class="tick">Unlimited workspaces</li>
+                <li class="tick">Local router, no key needed</li>
+                <li class="tick">HTML, PPTX, markdown exports</li>
+                <li class="tick">Desktop + PWA</li>
+              </ul>
+              <a href="/app/" class="btn-primary app-link mt-6 w-full justify-center px-4 py-2.5 text-[12px]">Open the desk</a>
+            </div>
+
+            <div class="price-card price-card-dark reveal">
+              <div class="flex items-center justify-between">
+                <p class="font-mono text-[8.5px] uppercase tracking-[0.14em] text-marigold">Studio · self-host</p>
+                <span class="rounded-full border border-bone/20 px-2 py-0.5 font-mono text-[7px] uppercase tracking-[0.1em] text-bone/50">recommended</span>
+              </div>
+              <p class="mt-3 font-display text-[52px] leading-none">$0<span class="ml-1 font-sans text-[12px] font-normal tracking-normal text-bone/45">your server</span></p>
+              <p class="mt-2 text-[12px] leading-relaxed text-bone/55">One Docker image and a volume. Point a domain at it; keep every workspace.</p>
+              <ul class="mt-5 space-y-2 text-[12px] text-bone/75">
+                <li class="tick-dark">Docker + Fly/Render configs</li>
+                <li class="tick-dark">SQLite-to-volume persistence</li>
+                <li class="tick-dark">SSE agent runs</li>
+                <li class="tick-dark">Your keys, your models</li>
+              </ul>
+              <a href="#deploy" class="btn-accent mt-6 w-full justify-center px-4 py-2.5 text-[12px]">Read the deploy notes</a>
+            </div>
+
+            <div class="price-card reveal">
+              <p class="font-mono text-[8.5px] uppercase tracking-[0.14em] text-teal">Native · Tauri 2</p>
+              <p class="mt-3 font-display text-[52px] leading-none">1<span class="ml-1 font-sans text-[12px] font-normal tracking-normal text-muted">codebase</span></p>
+              <p class="mt-2 text-[12px] leading-relaxed text-muted">The same React studio in a native shell for macOS, Windows, Linux, iOS, and Android.</p>
+              <ul class="mt-5 space-y-2 text-[12px]">
+                <li class="tick">React + Rust + Tauri</li>
+                <li class="tick">iOS &amp; Android targets</li>
+                <li class="tick">Installable PWA fallback</li>
+                <li class="tick">Python perception sidecar</li>
+              </ul>
+              <a href="#native" class="btn-outline mt-6 w-full justify-center px-4 py-2.5 text-[12px]">How to build it</a>
+            </div>
+          </div>
+
+          <p class="mt-5 text-center font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted">
+            No usage meter · no lock-in · no “your brand, our database”
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
+          <div class="reveal">
+            <p class="kicker">08 · Questions</p>
+            <h2 id="faq-title" class="display mt-4 text-[42px] leading-[0.96] tracking-[-0.035em] sm:text-[52px]">
+              The honest<br /><em class="text-rust">answers</em>.
+            </h2>
+            <p class="mt-5 max-w-[340px] text-[13px] leading-[1.7] text-espresso/60">
+              Fold is new. These are the things a careful person should ask before trusting it with the work.
+            </p>
+          </div>
+
+          <div class="faq-list reveal">
+            <details open>
+              <summary>Is it really free?</summary>
+              <p>Yes. The code is open source and the local product is free. The hosted demo may have limits; self-hosting does not. There is no credit card in the flow.</p>
+            </details>
+            <details>
+              <summary>Where does my brand data live?</summary>
+              <p>In a folder on the machine running Fold: <code>workspaces/&lt;slug&gt;</code> with markdown, JSON, images, and generated decks. The API uses SQLite for indexing, but the files are the source of truth and can be zipped at any time.</p>
+            </details>
+            <details>
+              <summary>Do I need an OpenAI key?</summary>
+              <p>No. Fold’s deterministic router handles capture, kit assembly, decks, and proposals without a model. If you add a key — OpenAI-compatible, Anthropic, or local Ollama — the writing gets more nuanced, and you can still see every step.</p>
+            </details>
+            <details>
+              <summary>Does Clerk actually control my computer?</summary>
+              <p>Not yet — deliberately. The browser build works inside the workspace: it captures sources, writes files, and builds decks. The Tauri shell is a minimal, auditable container with no screen-control permission granted. An armed bridge is the next layer; when it ships, every action will be explicit, scoped to a run, and visible on screen.</p>
+            </details>
+            <details>
+              <summary>Will it invent proof for a deck?</summary>
+              <p>No. The deck generator reads proof points from <code>brand.json</code> and the library. Missing proof becomes an open question or is omitted — never fabricated. That is the point of keeping receipts.</p>
+            </details>
+            <details>
+              <summary>What about iPhone and Android?</summary>
+              <p>The React studio is a PWA today — add it to your home screen and it works. The Tauri 2 shell in <code>apps/studio/src-tauri</code> builds native iOS and Android targets with the same UI; the mobile-specific navigation and safe-area handling are already in place.</p>
+            </details>
+            <details id="deploy">
+              <summary>How do I put it online?</summary>
+              <p><code>docker compose up --build</code> builds the site, studio, API, and optional perception sidecar on port 8787. The repo also ships <code>fly.toml</code> for a persistent volume and <code>render.yaml</code> for a free web service. Point <code>FOLD_DATA_DIR</code> and <code>FOLD_WORKSPACES_DIR</code> at a mounted volume to keep workspaces; set <code>FOLD_API_TOKEN</code> to gate public writes.</p>
+            </details>
+            <details id="native">
+              <summary>How do I run the desktop or mobile build?</summary>
+              <p>Install Rust, then run <code>pnpm --filter @fold/studio tauri:dev</code> from the repo. For iOS/Android, initialize the targets once with <code>tauri ios init</code> or <code>tauri android init</code>, open the generated project in Xcode or Android Studio, and sign with your own team. Point a device build at a hosted API with <code>VITE_FOLD_API</code>. Full notes live in <code>docs/NATIVE.md</code>.</p>
+            </details>
+            <details>
+              <summary>What is it built on?</summary>
+              <p>HTML5, Tailwind, and vanilla JS for this site. React, TypeScript, Vite, and Tauri 2 for the studio. Hono and Node’s built-in SQLite for the API. Python/FastAPI for the optional perception sidecar. Instrument Serif, Inter Tight, and JetBrains Mono, served from Google Fonts.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="final-cta">
+        <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div class="final-inner reveal">
+            <div>
+              <p class="kicker text-marigold">The desk is open</p>
+              <h2 class="display mt-3 text-[46px] leading-[0.92] tracking-[-0.04em] text-bone sm:text-[64px]">
+                Bring the work.<br />Leave the <em class="text-marigold">paperwork</em>.
+              </h2>
+              <p class="mt-4 max-w-[420px] text-[13.5px] leading-relaxed text-bone/55">
+                Start with a URL, a founder interview, and a deck that has to be ready tomorrow. Fold keeps the receipts.
+              </p>
+            </div>
+            <div class="flex flex-col items-start gap-3 sm:items-end">
+              <a href="/app/" class="btn-accent app-link px-5 py-3 text-[13px]">
+                Open the desk
+                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="#method" class="font-mono text-[9px] uppercase tracking-[0.14em] text-bone/45 underline decoration-bone/20 underline-offset-4 hover:text-bone">Read the method first</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-8 border-b border-bone/10 pb-10 pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <a href="#top" class="flex items-center gap-2.5">
+              <img src="./fold-mark.svg" alt="" class="h-9 w-9 rounded" width="36" height="36" />
+              <span class="logo-word text-bone">Fold<span class="text-marigold">.</span></span>
+            </a>
+            <p class="mt-4 max-w-[280px] text-[12px] leading-relaxed text-bone/45">
+              A brand workspace with a clerk. Made for the person who has to do the thinking and the deck.
+            </p>
+            <p class="mt-5 font-mono text-[8px] uppercase tracking-[0.14em] text-bone/25">Local-first · open source · 2026</p>
+          </div>
+
+          <div>
+            <p class="footer-head">Product</p>
+            <a href="#product">The workspace</a>
+            <a href="#studio">Deliverables</a>
+            <a href="#agent">The agent</a>
+            <a href="/app/" class="app-link">Open the desk</a>
+          </div>
+
+          <div>
+            <p class="footer-head">Method</p>
+            <a href="#method">ICM &amp; the folder</a>
+            <a href="https://arxiv.org/abs/2603.16021" target="_blank" rel="noreferrer">The paper ↗</a>
+            <a href="https://www.dougengelbart.org/content/view/138/" target="_blank" rel="noreferrer">Engelbart, 1962 ↗</a>
+            <a href="#faq">FAQ</a>
+          </div>
+
+          <div>
+            <p class="footer-head">Colophon</p>
+            <a href="#open">Free to self-host</a>
+            <a href="#faq">Build notes</a>
+            <a href="https://www.blaze.ai" target="_blank" rel="noreferrer">Design reference ↗</a>
+            <span class="block pt-1 text-bone/30">Blaze.ai, public site</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p class="font-mono text-[8px] uppercase tracking-[0.13em] text-bone/25">
+            Fold is an independent project. Not affiliated with Blaze, arXiv, or SRI.
+          </p>
+          <div class="flex items-center gap-4 font-mono text-[8px] uppercase tracking-[0.13em] text-bone/35">
+            <a href="#top" class="hover:text-bone">Back to top ↑</a>
+            <span class="h-1 w-1 rounded-full bg-bone/20"></span>
+            <span>Set in Instrument Serif &amp; Inter Tight</span>
+          </div>
+        </div>
+
+        <p class="wordmark" aria-hidden="true">Fold<span>.</span></p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+# Render blueprint. The free plan has an ephemeral filesystem: the Blaze demo
+# reseeds on every boot, which is fine for a public preview. Attach a disk
+# (paid plans) and point FOLD_DATA_DIR / FOLD_WORKSPACES_DIR at it to persist.
+services:
+  - type: web
+    name: fold
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: FOLD_DATA_DIR
+        value: /tmp/fold/.data
+      - key: FOLD_WORKSPACES_DIR
+        value: /tmp/fold/workspaces
+      # Optional model. Fold works without one.
+      # - key: FOLD_PROVIDER
+      #   value: openai
+      # - key: OPENAI_API_KEY
+      #   sync: false

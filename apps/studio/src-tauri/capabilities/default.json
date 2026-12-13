@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Core capability for the Fold main window. No filesystem, shell, or OS automation permission is granted by default.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

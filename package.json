@@ -1,0 +1,24 @@
+{
+  "name": "fold",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.25.1",
+  "description": "Fold — an agentic desktop with a mind for brand. Folder-native AI, built on the Interpretable Context Methodology.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @fold/api --filter @fold/studio --filter @fold/site dev",
+    "dev:api": "pnpm --filter @fold/api dev",
+    "dev:studio": "pnpm --filter @fold/studio dev",
+    "dev:site": "pnpm --filter @fold/site dev",
+    "build": "pnpm --filter @fold/site build && pnpm --filter @fold/studio build",
+    "start": "pnpm --filter @fold/api start",
+    "seed": "pnpm --filter @fold/api seed",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @fold/api test",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3"
+  }
+}

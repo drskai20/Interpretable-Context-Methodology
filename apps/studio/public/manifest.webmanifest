@@ -1,0 +1,22 @@
+{
+  "name": "Fold — Clerk's desk",
+  "short_name": "Fold",
+  "description": "A brand workspace with a clerk. Capture evidence, finish the kit, present the deck.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F2E8",
+  "theme_color": "#F7F2E8",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./fold-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "The desk", "url": "./#/" },
+    { "name": "Brand kit", "url": "./#/brand" },
+    { "name": "Studio", "url": "./#/studio" },
+    { "name": "Library", "url": "./#/library" }
+  ]
+}

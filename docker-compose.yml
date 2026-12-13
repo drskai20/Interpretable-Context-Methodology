@@ -1,0 +1,26 @@
+services:
+  fold:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      FOLD_DATA_DIR: /data/.data
+      FOLD_WORKSPACES_DIR: /data/workspaces
+      PERCEPTION_URL: http://perception:8002
+      # FOLD_PROVIDER: openai
+      # OPENAI_API_KEY: ${OPENAI_API_KEY}
+      # FOLD_MODEL: gpt-4.1-mini
+    volumes:
+      - fold-data:/data
+    depends_on:
+      - perception
+    restart: unless-stopped
+
+  perception:
+    build: ./services/perception
+    expose:
+      - "8002"
+    restart: unless-stopped
+
+volumes:
+  fold-data:

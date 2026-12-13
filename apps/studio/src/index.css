@@ -1,0 +1,337 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  * {
+    @apply border-espresso/15;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bone font-sans text-espresso antialiased;
+    background-image:
+      radial-gradient(1100px 600px at 82% -8%, rgba(250, 143, 33, 0.1), transparent 60%),
+      radial-gradient(900px 520px at -6% 32%, rgba(23, 102, 107, 0.07), transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: #fa8f21;
+    color: #2a1a12;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(42, 26, 18, 0.22);
+    border-radius: 99px;
+    border: 3px solid #f7f2e8;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(42, 26, 18, 0.4);
+  }
+
+  button,
+  [role='button'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--grain);
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 50;
+    border-radius: inherit;
+  }
+
+  .card {
+    @apply rounded-2xl border-[1.5px] border-espresso/80 bg-cream shadow-offset;
+  }
+
+  .card-flat {
+    @apply rounded-2xl border-[1.5px] border-espresso/15 bg-cream/70;
+  }
+
+  .card-ink {
+    @apply rounded-2xl border-[1.5px] border-espresso bg-espresso text-bone shadow-offset;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full border-[1.5px] border-espresso px-4 py-2 text-[13px] font-medium leading-none transition-all duration-150 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn:active:not(:disabled) {
+    @apply translate-x-[2px] translate-y-[2px] shadow-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-espresso text-bone shadow-[3px_3px_0_0_#FA8F21] hover:-translate-y-[1px] hover:shadow-[4px_5px_0_0_#FA8F21];
+  }
+
+  .btn-accent {
+    @apply btn bg-marigold text-espresso shadow-offset-sm hover:-translate-y-[1px] hover:shadow-offset;
+  }
+
+  .btn-outline {
+    @apply btn bg-transparent text-espresso shadow-none hover:bg-espresso hover:text-bone;
+  }
+
+  .btn-soft {
+    @apply btn border-transparent bg-espresso/5 text-espresso shadow-none hover:bg-espresso/10;
+  }
+
+  .btn-ghost {
+    @apply btn border-transparent text-espresso shadow-none hover:bg-espresso/10;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-espresso/25 bg-bone/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-espresso/75;
+  }
+
+  .chip-dark {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-bone/25 bg-bone/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-bone/80;
+  }
+
+  .label {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted;
+  }
+
+  .field {
+    @apply w-full rounded-xl border-[1.5px] border-espresso/25 bg-bone/60 px-4 py-3 text-[14px] text-espresso placeholder:text-espresso/35 transition-shadow focus:border-espresso focus:outline-none focus:ring-4 focus:ring-marigold/25;
+  }
+
+  .field-mono {
+    @apply field font-mono text-[12px] leading-relaxed;
+  }
+
+  .rule {
+    @apply h-px w-full bg-espresso/12;
+  }
+
+  .link {
+    @apply underline decoration-espresso/30 decoration-1 underline-offset-4 transition-colors hover:decoration-rust hover:text-rust;
+  }
+
+  .display {
+    @apply font-display font-normal tracking-[-0.02em];
+  }
+
+  .display em {
+    @apply italic text-rust;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-rust;
+  }
+
+  .markdown {
+    @apply text-[14.5px] leading-[1.65] text-espresso/85;
+  }
+  .markdown h1,
+  .markdown h2,
+  .markdown h3 {
+    @apply font-display font-normal tracking-[-0.02em] text-espresso;
+  }
+  .markdown h1 {
+    @apply mb-4 mt-2 text-4xl;
+  }
+  .markdown h2 {
+    @apply mb-3 mt-8 border-t border-espresso/10 pt-6 text-2xl;
+  }
+  .markdown h3 {
+    @apply mb-2 mt-6 text-xl;
+  }
+  .markdown p {
+    @apply mb-4;
+  }
+  .markdown ul,
+  .markdown ol {
+    @apply mb-4 space-y-1.5 pl-5;
+  }
+  .markdown ul {
+    list-style: disc;
+  }
+  .markdown ol {
+    list-style: decimal;
+  }
+  .markdown li::marker {
+    color: #b5562a;
+  }
+  .markdown a {
+    @apply text-rust underline decoration-rust/30 underline-offset-4;
+  }
+  .markdown blockquote {
+    @apply my-5 border-l-2 border-marigold pl-4 font-display text-xl italic text-espresso/80;
+  }
+  .markdown code {
+    @apply rounded bg-espresso/10 px-1.5 py-0.5 font-mono text-[12px];
+  }
+  .markdown pre {
+    @apply mb-4 overflow-x-auto rounded-xl border border-espresso/15 bg-espresso p-4 font-mono text-[12px] leading-relaxed text-bone;
+  }
+  .markdown pre code {
+    @apply bg-transparent p-0 text-bone;
+  }
+  .markdown table {
+    @apply mb-5 w-full border-collapse text-[13px];
+  }
+  .markdown th {
+    @apply border-b border-espresso/20 pb-2 text-left font-mono text-[10px] uppercase tracking-wider text-muted;
+  }
+  .markdown td {
+    @apply border-b border-espresso/10 py-2 align-top;
+  }
+  .markdown hr {
+    @apply my-8 border-espresso/15;
+  }
+  .markdown img {
+    @apply max-w-full rounded-xl border border-espresso/15;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-bone/60 transition-all hover:bg-bone/10 hover:text-bone;
+  }
+  .nav-item-active {
+    @apply bg-bone text-espresso shadow-[inset_0_0_0_1px_rgba(42,26,18,0.1)];
+  }
+
+  .stat {
+    @apply font-display text-4xl leading-none tracking-[-0.03em] text-espresso;
+  }
+
+  .table-row {
+    @apply grid items-center gap-3 border-b border-espresso/10 px-1 py-3.5 text-[13px] transition-colors last:border-0 hover:bg-espresso/[0.025];
+  }
+
+  .kbd {
+    @apply rounded-[5px] border border-espresso/25 bg-bone px-1.5 py-0.5 font-mono text-[10px] text-espresso/60;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-espresso/10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .pause {
+    animation-play-state: paused;
+  }
+}
+
+/* The desk cursor looks hand-placed, not mechanical. */
+.desk-cursor {
+  filter: drop-shadow(2px 5px 4px rgba(20, 17, 15, 0.28));
+  transition:
+    left 0.75s cubic-bezier(0.34, 1.3, 0.4, 1),
+    top 0.75s cubic-bezier(0.34, 1.3, 0.4, 1);
+}
+
+@keyframes idleDrift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(3px, -4px);
+  }
+  70% {
+    transform: translate(-2px, 2px);
+  }
+}
+
+.idle-cursor {
+  animation: idleDrift 5s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 48%,
+    transparent 72%
+  );
+  background-size: 200% 100%;
+  animation: sweep 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print: useful when someone prints a proposal from the app shell. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
